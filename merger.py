@@ -20,7 +20,8 @@ os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 
 problems_path = os.path.join(OUTPUT_FOLDER, "problems.xlsx")
 possible_path = os.path.join(OUTPUT_FOLDER, "possible_duplicates.xlsx")
-for path in [problems_path, possible_path]:
+summary_path = os.path.join(OUTPUT_FOLDER, "summary.xlsx")
+for path in [problems_path, possible_path, summary_path]:
     if os.path.exists(path):
         os.remove(path)
 
@@ -104,6 +105,28 @@ else:
     # 6. Save the clean file
     out_path = os.path.join(OUTPUT_FOLDER, OUTPUT_FILE)
     combined[DATA_COLUMNS].to_excel(out_path, index=False)
+    
+    summary = pd.DataFrame({
+        "Item": [
+            "Files read",
+            "Rows before cleaning",
+            "Blank rows removed",
+            "Duplicate rows removed",
+            "Rows after cleaning",
+            "Values that are not numbers",
+            "Rows to review (possible duplicates)",
+        ],
+        "Value": [
+            len(files),
+            rows_before,
+            blank_removed,
+            duplicates_removed,
+            len(combined),
+            len(bad_rows),
+            len(possible),
+        ],
+    })
+    summary.to_excel(summary_path, index=False)
 
     print("Files read:", len(files))
     print("Rows before cleaning:", rows_before)
