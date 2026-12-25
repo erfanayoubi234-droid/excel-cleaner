@@ -1,22 +1,46 @@
 # Excel Merger and Cleaner
 
-Merges many Excel files into one clean file, and reports the problems it finds.
+A Python tool that combines many Excel files into one clean file and produces reports on the problems it finds.
 
 ## What it does
-- Combines all .xlsx files in a folder
-- Removes blank rows and duplicate rows
-- Fixes extra spaces and capital letters
-- Finds values that should be numbers but contain text
-- Saves a problem report with the file name, row number and column
+- Combines all .xlsx files in a folder into one file
+- Removes blank rows
+- Fixes extra spaces and capital letters, then removes exact duplicate rows
+- Finds values that should be numbers but contain text (for example "ninety"),
+  and reports the file, row and column
+- Flags rows that might be the same person (same name and class, different details)
+  for you to review. It does not delete them.
+- Prints a summary of how many blank rows and duplicates were removed
 
-## How to use
-1. Put the Excel files in the input folder
-2. Edit the settings at the top of merger.py
-3. Run: python merger.py
-4. Find the result in the output folder
+## Output files
+- `clean_result.xlsx`: the cleaned data. A value that is text instead of a number
+  becomes an empty cell, and the original text is saved in `problems.xlsx`.
+- `problems.xlsx`: values that are not numbers, with file, row and column
+- `possible_duplicates.xlsx`: rows to review by hand
 
 ## Example
-(add your before and after screenshots here)
+Messy input file:
+
+![before](screenshots/before.png)
+
+Clean result:
+
+![after](screenshots/after.png)
+
+What the tool reports:
+
+![report](screenshots/report.png)
+
+## How to use
+1. Install the requirements: `pip install pandas openpyxl`
+2. Put your Excel files in the `sample_input` folder
+3. Edit the settings at the top of `merger.py` (column names, header row)
+4. Run: `python merger.py`
+5. Find the results in the `sample_output` folder
+
+## About the sample data
+All names and scores in `sample_input` are randomly generated with
+`make_sample_data.py`. They are not real people.
 
 ## Requirements
 Python 3, pandas, openpyxl
