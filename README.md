@@ -17,6 +17,7 @@ A Python tool that combines many Excel files into one clean file and produces re
   becomes an empty cell, and the original text is saved in `problems.xlsx`.
 - `problems.xlsx`: values that are not numbers, with file, row and column
 - `possible_duplicates.xlsx`: rows to review by hand
+- `summary.xlsx`: counts of files read, rows removed and problems found
 
 ## Example
 Messy input file:
